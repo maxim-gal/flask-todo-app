@@ -1,13 +1,8 @@
-name: CI Flask Todo App
-
-on:
-  push:
-    branches: [ master ]
-  workflow_dispatch:
-
 jobs:
   build-and-test:
     runs-on: ubuntu-22.04
+    env:
+      PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/application
 
     steps:
       - name: Checkout repository
